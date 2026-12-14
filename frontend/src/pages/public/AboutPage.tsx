@@ -126,7 +126,7 @@ export const AboutPage: React.FC = () => {
                 <div className="flex items-start gap-2.5">
                   <MapPin className="w-5 h-5 text-[#C44D2B] shrink-0 mt-0.5" />
                   <a
-                    href="https://maps.app.goo.gl/6feqnvZjJ9CdpCCQA"
+                    href="https://share.google/wNWe4DxxOp62PBsUo"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="font-medium hover:text-[#C44D2B] transition-colors leading-relaxed"

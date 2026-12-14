@@ -1,6 +1,7 @@
 import React from 'react';
 import { Outlet } from 'react-router-dom';
 import { Navbar } from '../components/common/Navbar';
+import { GoogleReviewsSection } from '../components/common/GoogleReviewsSection';
 import { Footer } from '../components/common/Footer';
 
 export const PublicLayout: React.FC = () => {
@@ -10,6 +11,7 @@ export const PublicLayout: React.FC = () => {
       <main className="flex-1 flex flex-col m-0 p-0">
         <Outlet />
       </main>
+      <GoogleReviewsSection />
       <Footer />
     </div>
   );

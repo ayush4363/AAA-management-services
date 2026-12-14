@@ -155,3 +155,21 @@ export interface ProcessStepItem {
   order: number;
   isActive: boolean;
 }
+
+export interface GoogleReviewItem {
+  authorName: string;
+  authorPhotoUrl?: string;
+  authorUrl?: string;
+  rating: number;
+  relativeTime: string;
+  text: string;
+}
+
+export interface GoogleReviewsData {
+  configured: boolean;
+  businessName: string;
+  rating: number | null;
+  totalReviews: number;
+  googleMapsUrl: string;
+  reviews: GoogleReviewItem[];
+}

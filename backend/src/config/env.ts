@@ -15,6 +15,8 @@ export interface EnvConfig {
   CLOUDINARY_CLOUD_NAME: string;
   CLOUDINARY_API_KEY: string;
   CLOUDINARY_API_SECRET: string;
+  GOOGLE_PLACES_API_KEY: string;
+  GOOGLE_PLACE_ID: string;
 }
 
 export const env: EnvConfig = {
@@ -27,4 +29,6 @@ export const env: EnvConfig = {
   CLOUDINARY_CLOUD_NAME: process.env.CLOUDINARY_CLOUD_NAME || '',
   CLOUDINARY_API_KEY: process.env.CLOUDINARY_API_KEY || '',
   CLOUDINARY_API_SECRET: process.env.CLOUDINARY_API_SECRET || '',
+  GOOGLE_PLACES_API_KEY: process.env.GOOGLE_PLACES_API_KEY || '',
+  GOOGLE_PLACE_ID: process.env.GOOGLE_PLACE_ID || '',
 };

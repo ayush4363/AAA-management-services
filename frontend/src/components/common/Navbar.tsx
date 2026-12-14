@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { Phone, ArrowUpRight, Menu, X } from 'lucide-react';
 import { ROUTES } from '../../constants/routes';
@@ -7,6 +7,70 @@ import { PillNav } from './PillNav';
 export const Navbar: React.FC = () => {
   const location = useLocation();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [followingCursor, setFollowingCursor] = useState(false);
+
+  const followerRef = useRef<HTMLDivElement>(null);
+  const targetPosRef = useRef({ x: 0, y: 0 });
+  const currentPosRef = useRef({ x: 0, y: 0 });
+  const timerRef = useRef<number | null>(null);
+  const rafRef = useRef<number | null>(null);
+
+  const handleQuoteTap = (e: React.SyntheticEvent<HTMLAnchorElement> & { clientX?: number; clientY?: number }) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    const startX = e.clientX || rect.left + rect.width / 2;
+    const startY = e.clientY || rect.top + rect.height / 2;
+
+    targetPosRef.current = { x: startX, y: startY };
+    currentPosRef.current = { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 };
+
+    setFollowingCursor(true);
+
+    if (timerRef.current) {
+      window.clearTimeout(timerRef.current);
+    }
+    timerRef.current = window.setTimeout(() => {
+      setFollowingCursor(false);
+      timerRef.current = null;
+    }, 7000);
+  };
+
+  useEffect(() => {
+    if (!followingCursor) return;
+
+    const onMove = (e: PointerEvent | MouseEvent) => {
+      targetPosRef.current = { x: e.clientX, y: e.clientY };
+    };
+
+    window.addEventListener('pointermove', onMove, { passive: true });
+    window.addEventListener('mousemove', onMove, { passive: true });
+
+    const tick = () => {
+      const cur = currentPosRef.current;
+      const tgt = targetPosRef.current;
+      cur.x += (tgt.x - cur.x) * 0.22;
+      cur.y += (tgt.y - cur.y) * 0.22;
+
+      if (followerRef.current) {
+        followerRef.current.style.transform = `translate3d(${cur.x}px, ${cur.y}px, 0) translate(-50%, -50%)`;
+      }
+      rafRef.current = requestAnimationFrame(tick);
+    };
+
+    rafRef.current = requestAnimationFrame(tick);
+
+    return () => {
+      window.removeEventListener('pointermove', onMove);
+      window.removeEventListener('mousemove', onMove);
+      if (rafRef.current) cancelAnimationFrame(rafRef.current);
+    };
+  }, [followingCursor]);
+
+  useEffect(() => {
+    return () => {
+      if (timerRef.current) window.clearTimeout(timerRef.current);
+      if (rafRef.current) cancelAnimationFrame(rafRef.current);
+    };
+  }, []);
 
   const navItems = [
     { label: 'Overview', href: ROUTES.PUBLIC.HOME },
@@ -57,7 +121,12 @@ export const Navbar: React.FC = () => {
         <div className="hidden lg:flex items-center gap-3 z-10 shrink-0">
           <Link
             to={ROUTES.PUBLIC.REQUEST_QUOTE}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-[#141518] text-white hover:bg-[#26272B] font-medium text-xs whitespace-nowrap transition-all shadow-[0_4px_16px_rgba(20,21,24,0.12)] hover:shadow-[0_6px_20px_rgba(20,21,24,0.18)] group shrink-0"
+            onPointerEnter={handleQuoteTap}
+            onMouseEnter={handleQuoteTap}
+            onClick={handleQuoteTap}
+            className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-[#141518] text-white hover:bg-[#26272B] font-medium text-xs whitespace-nowrap transition-all shadow-[0_4px_16px_rgba(20,21,24,0.12)] hover:shadow-[0_6px_20px_rgba(20,21,24,0.18)] group shrink-0 ${
+              followingCursor ? 'opacity-0 pointer-events-none' : 'opacity-100'
+            }`}
           >
             <span>Request Quote</span>
             <ArrowUpRight className="w-5.5 h-5.5 text-white/80 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
@@ -114,6 +183,31 @@ export const Navbar: React.FC = () => {
               <ArrowUpRight className="w-4 h-4" />
             </Link>
           </div>
+        </div>
+      )}
+      {/* Cursor-following Request Quote Pill (active for 7 seconds on hover/tap) */}
+      {followingCursor && (
+        <div
+          ref={followerRef}
+          style={{
+            transform: `translate3d(${currentPosRef.current.x}px, ${currentPosRef.current.y}px, 0) translate(-50%, -50%)`,
+          }}
+          className="hidden lg:block fixed top-0 left-0 z-[60] pointer-events-auto"
+        >
+          <Link
+            to={ROUTES.PUBLIC.REQUEST_QUOTE}
+            onClick={() => {
+              if (timerRef.current) {
+                window.clearTimeout(timerRef.current);
+                timerRef.current = null;
+              }
+              setFollowingCursor(false);
+            }}
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-[#141518] text-white hover:bg-[#26272B] font-medium text-xs whitespace-nowrap shadow-[0_12px_28px_rgba(20,21,24,0.28)] cursor-pointer group"
+          >
+            <span>Request Quote</span>
+            <ArrowUpRight className="w-5.5 h-5.5 text-white/80 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+          </Link>
         </div>
       )}
     </header>

@@ -19,6 +19,7 @@ const MANPOWER_STREAM_ITEMS: DriftWallItem[] = [
     title: 'Manned Guard Sentry',
     subtitle: 'Static perimeter & gate logging',
     badge: 'UNARMED GUARD',
+    image: '/images/gallery/securityman.png',
     bgColor: '#141518',
     textColor: '#FFFFFF',
   },
@@ -27,6 +28,7 @@ const MANPOWER_STREAM_ITEMS: DriftWallItem[] = [
     title: 'Licensed Armed Escort',
     subtitle: 'Firearm deterrence & transit',
     badge: 'ARMED ESCORT',
+    image: '/images/gallery/securitygunman.png',
     bgColor: '#FFFFFF',
     textColor: '#141518',
   },
@@ -35,6 +37,7 @@ const MANPOWER_STREAM_ITEMS: DriftWallItem[] = [
     title: 'Night Patrol Officer',
     subtitle: 'Surprise check 23:00 to 05:00',
     badge: 'ROVING PATROL',
+    image: '/images/gallery/securityman2.png',
     bgColor: '#EDE8DD',
     textColor: '#141518',
   },
@@ -43,6 +46,7 @@ const MANPOWER_STREAM_ITEMS: DriftWallItem[] = [
     title: 'Field Supervisor Post',
     subtitle: 'Muster roll & turnout audit',
     badge: 'SUPERVISOR',
+    image: '/images/gallery/Groupphoto.png',
     bgColor: '#1E2024',
     textColor: '#FFFFFF',
   },
@@ -51,6 +55,7 @@ const MANPOWER_STREAM_ITEMS: DriftWallItem[] = [
     title: 'Industrial Plant Sentry',
     subtitle: 'Weighbridge & yard watch',
     badge: 'INDUSTRIAL',
+    image: '/images/gallery/securityman3.png',
     bgColor: '#FFFFFF',
     textColor: '#141518',
   },
@@ -59,6 +64,7 @@ const MANPOWER_STREAM_ITEMS: DriftWallItem[] = [
     title: 'Visitor Access Sentry',
     subtitle: 'Pass verification & badge check',
     badge: 'ACCESS GATE',
+    image: '/images/gallery/securitygunman2.png',
     bgColor: '#E5DFD3',
     textColor: '#141518',
   },
@@ -67,6 +73,7 @@ const MANPOWER_STREAM_ITEMS: DriftWallItem[] = [
     title: 'Warehouse Compound Sentry',
     subtitle: 'Loading dock inspection',
     badge: 'LOGISTICS',
+    image: '/images/gallery/securityman4.png',
     bgColor: '#141518',
     textColor: '#FFFFFF',
   },
@@ -75,6 +82,7 @@ const MANPOWER_STREAM_ITEMS: DriftWallItem[] = [
     title: 'Quick Response Reserve',
     subtitle: 'Standby emergency deployment',
     badge: 'QRT RELIEF',
+    image: '/images/gallery/securitygunman3.png',
     bgColor: '#FFFFFF',
     textColor: '#141518',
   },
@@ -83,6 +91,7 @@ const MANPOWER_STREAM_ITEMS: DriftWallItem[] = [
     title: 'Corporate Lobby Officer',
     subtitle: 'Front desk access management',
     badge: 'CORPORATE',
+    image: '/images/gallery/securityman5.png',
     bgColor: '#EDE8DD',
     textColor: '#141518',
   },
@@ -91,6 +100,7 @@ const MANPOWER_STREAM_ITEMS: DriftWallItem[] = [
     title: 'Healthcare Facility Sentry',
     subtitle: 'Emergency triage & campus watch',
     badge: 'HEALTHCARE',
+    image: '/images/gallery/securityman.png',
     bgColor: '#1E2024',
     textColor: '#FFFFFF',
   },
@@ -99,6 +109,7 @@ const MANPOWER_STREAM_ITEMS: DriftWallItem[] = [
     title: 'Residential Township Guard',
     subtitle: 'Gate barrier & vehicle entry',
     badge: 'RESIDENTIAL',
+    image: '/images/gallery/securityman2.png',
     bgColor: '#FFFFFF',
     textColor: '#141518',
   },
@@ -107,6 +118,7 @@ const MANPOWER_STREAM_ITEMS: DriftWallItem[] = [
     title: 'Fire Safety Marshall',
     subtitle: 'Hydrant & evacuation audit',
     badge: 'SAFETY AUDIT',
+    image: '/images/gallery/securitygunman.png',
     bgColor: '#E5DFD3',
     textColor: '#141518',
   },
@@ -115,6 +127,7 @@ const MANPOWER_STREAM_ITEMS: DriftWallItem[] = [
     title: 'High Value Cash Escort',
     subtitle: 'Armored cash transfer team',
     badge: 'ARMED GUARD',
+    image: '/images/gallery/securitygunman2.png',
     bgColor: '#141518',
     textColor: '#FFFFFF',
   },
@@ -123,6 +136,7 @@ const MANPOWER_STREAM_ITEMS: DriftWallItem[] = [
     title: 'Perimeter Boundary Patrol',
     subtitle: 'Continuous boundary surveillance',
     badge: 'PERIMETER',
+    image: '/images/gallery/securityman4.png',
     bgColor: '#FFFFFF',
     textColor: '#141518',
   },
@@ -131,6 +145,7 @@ const MANPOWER_STREAM_ITEMS: DriftWallItem[] = [
     title: 'Agra Command Dispatch',
     subtitle: 'Central dispatch & roster unit',
     badge: 'DISPATCH',
+    image: '/images/gallery/Groupphoto.png',
     bgColor: '#EDE8DD',
     textColor: '#141518',
   },
@@ -271,7 +286,7 @@ export const HomePage: React.FC = () => {
               {/* Quick Contact Bar */}
               <div className="pt-4 flex flex-wrap items-center gap-7 text-sm sm:text-base text-[#686873] border-t border-[#E6E3DA]/60">
                 <a
-                  href="https://maps.app.goo.gl/6feqnvZjJ9CdpCCQA"
+                  href="https://share.google/wNWe4DxxOp62PBsUo"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2.5 hover:text-[#141518] transition-colors group cursor-pointer"
@@ -298,14 +313,14 @@ export const HomePage: React.FC = () => {
             >
               <div
                 style={{ height: 600 }}
-                className="relative w-full max-w-[650px] overflow-visible bg-transparent border-0 lg:-translate-y-24"
+                className="relative w-full max-w-[650px] overflow-visible bg-transparent border-0 lg:-translate-y-24 lg:-translate-x-6"
               >
                 <DriftWall
                   items={MANPOWER_STREAM_ITEMS}
                   columns={3}
                   tileWidth={205}
-                  tileHeight={140}
-                  gap={16}
+                  tileHeight={185}
+                  gap={14}
                   tilt={14}
                   turn={-12}
                   roll={0}

@@ -135,7 +135,7 @@ export const ContactPage: React.FC = () => {
                   <div>
                     <span className="font-bold text-[#141518] block text-base">Office Address</span>
                     <a
-                      href="https://maps.app.goo.gl/6feqnvZjJ9CdpCCQA"
+                      href="https://share.google/wNWe4DxxOp62PBsUo"
                       target="_blank"
                       rel="noopener noreferrer"
                       className="text-[#686873] hover:text-[#141518] text-sm sm:text-base leading-relaxed block mt-1 transition-colors"

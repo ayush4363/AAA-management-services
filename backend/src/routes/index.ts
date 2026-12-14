@@ -14,6 +14,7 @@ import quoteRequestRoutes from './quoteRequestRoutes';
 import pricingRoutes from './pricingRoutes';
 import quotationRoutes from './quotationRoutes';
 import settingsRoutes from './settingsRoutes';
+import reviewsRoutes from './reviewsRoutes';
 
 const apiV1Router = Router();
 
@@ -35,5 +36,6 @@ apiV1Router.use('/quote-requests', quoteRequestRoutes);
 apiV1Router.use('/pricing', pricingRoutes);
 apiV1Router.use('/quotations', quotationRoutes);
 apiV1Router.use('/settings', settingsRoutes);
+apiV1Router.use('/reviews', reviewsRoutes);
 
 export default apiV1Router;
