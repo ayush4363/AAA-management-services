@@ -136,7 +136,7 @@ export const GalleryPage: React.FC = () => {
       </section>
 
       {/* Category Filter Bar */}
-      <section className="py-5 border-b border-[#E6E3DA] bg-white sticky top-[68px] z-30 shadow-sm">
+      <section className="py-5 border-b border-[#E6E3DA] bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center gap-2.5 overflow-x-auto pb-1 scrollbar-none">
             {categories.map((cat) => {
