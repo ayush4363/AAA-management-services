@@ -226,7 +226,7 @@ export const HomePage: React.FC = () => {
 
   return (
     <div className="w-full bg-[#FAF9F5] text-[#141518]">
-      {/* 1. HERO SECTION (Asymmetric Split, Editorial Discipline) */}
+      {/* 1. HERO SECTION (Full-Background Flowing DriftWall on Desktop) */}
       <section
         style={{
           backgroundImage: 'url(/images/hometopbackground.png)',
@@ -234,16 +234,50 @@ export const HomePage: React.FC = () => {
           backgroundPosition: 'center top',
           backgroundRepeat: 'no-repeat',
         }}
-        className="relative pt-20 pb-8 sm:pt-24 sm:pb-12 lg:pt-28 lg:pb-20 border-b border-[#E6E3DA] overflow-hidden"
+        className="relative pt-20 pb-8 sm:pt-24 sm:pb-12 lg:pt-32 lg:pb-28 border-b border-[#E6E3DA] overflow-hidden"
       >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        {/* Full-Background Flowing Manpower DriftWall */}
+        <div
+          aria-hidden="true"
+          className="block absolute inset-0 z-0 overflow-hidden"
+        >
+          <div className="w-full h-full">
+            <DriftWall
+              items={MANPOWER_STREAM_ITEMS}
+              columns={6}
+              tileWidth={260}
+              tileHeight={240}
+              gap={18}
+              tilt={14}
+              turn={-12}
+              roll={0}
+              perspective={1200}
+              depth={100}
+              speed={32}
+              direction="up"
+              variance={0.45}
+              parallax={0.5}
+              lift={40}
+              fade={0}
+              dim={1}
+              overlayColor="transparent"
+              radius={18}
+              pauseOnHover={false}
+              grayscale={false}
+            />
+          </div>
+          {/* Soft readability overlay so hero text stays crisp on both mobile and desktop */}
+          <div className="absolute inset-0 pointer-events-none bg-[#FAF9F5]/75 lg:bg-transparent lg:bg-gradient-to-r lg:from-[#FAF9F5]/95 lg:via-[#FAF9F5]/70 lg:to-[#FAF9F5]/10" />
+        </div>
+
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 pointer-events-none">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
             {/* Left Content Column */}
             <motion.div
               initial={reduce ? false : { opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-              className="lg:col-span-6 space-y-6 z-10 relative"
+              className="lg:col-span-6 space-y-6 z-10 relative pointer-events-auto"
             >
               {/* Status Pill */}
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F3F1EB] border border-[#E6E3DA] text-xs text-[#141518]">
@@ -261,7 +295,7 @@ export const HomePage: React.FC = () => {
               </h1>
 
               {/* Subtext (strictly <= 20 words) */}
-              <p className="text-base sm:text-lg text-[#686873] leading-relaxed max-w-xl">
+              <p className="text-base sm:text-lg text-[#4A4B53] leading-relaxed max-w-xl">
                Reliable security manpower and supervision for businesses, properties, and organizations.
               </p>
 
@@ -284,7 +318,7 @@ export const HomePage: React.FC = () => {
               </div>
 
               {/* Quick Contact Bar */}
-              <div className="pt-4 flex flex-wrap items-center gap-7 text-sm sm:text-base text-[#686873] border-t border-[#E6E3DA]/60">
+              <div className="pt-4 flex flex-wrap items-center gap-7 text-sm sm:text-base text-[#4A4B53] border-t border-[#E6E3DA]/60">
                 <a
                   href="https://share.google/wNWe4DxxOp62PBsUo"
                   target="_blank"
@@ -301,43 +335,6 @@ export const HomePage: React.FC = () => {
                     9045393714
                   </a>
                 </div>
-              </div>
-            </motion.div>
-
-            {/* Right Column: Flowing Manpower DriftWall (Laptops & Desktops Only) */}
-            <motion.div
-              initial={reduce ? false : { opacity: 0, y: 24 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
-              className="hidden lg:flex lg:col-span-6 relative w-full items-center justify-end lg:-mt-36"
-            >
-              <div
-                style={{ height: 600 }}
-                className="relative w-full max-w-[650px] overflow-visible bg-transparent border-0 lg:-translate-y-24 lg:-translate-x-6"
-              >
-                <DriftWall
-                  items={MANPOWER_STREAM_ITEMS}
-                  columns={3}
-                  tileWidth={205}
-                  tileHeight={185}
-                  gap={14}
-                  tilt={14}
-                  turn={-12}
-                  roll={0}
-                  perspective={1200}
-                  depth={100}
-                  speed={32}
-                  direction="up"
-                  variance={0.45}
-                  parallax={0.5}
-                  lift={40}
-                  fade={0}
-                  dim={1}
-                  overlayColor="transparent"
-                  radius={16}
-                  pauseOnHover={false}
-                  grayscale={false}
-                />
               </div>
             </motion.div>
           </div>

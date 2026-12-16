@@ -117,7 +117,8 @@ export const DriftWall: React.FC<DriftWallProps> = ({
 
   const columnItems = useMemo(() => {
     const cols: DriftWallItem[][] = Array.from({ length: columns }, () => []);
-    const activeItems = items.slice(0, columns * 3);
+    const targetCount = columns * 3;
+    const activeItems = Array.from({ length: targetCount }, (_, i) => items[i % items.length]);
     activeItems.forEach((item, i) => cols[i % columns].push(item));
     return cols.map((col) => (col.length ? col : items.slice(0, 1)));
   }, [items, columns]);
